@@ -2,7 +2,7 @@ import axios from 'axios';
 import { API_BASE_URL, TOKEN_KEY, USER_KEY } from '../constants';
 
 export const PHP_API_BASE_URL =
-  import.meta.env.VITE_PHP_API_URL || 'http://localhost:8000/api';
+  import.meta.env.VITE_PHP_API_URL || '/api';
 
 const api = axios.create({
   baseURL: API_BASE_URL,
