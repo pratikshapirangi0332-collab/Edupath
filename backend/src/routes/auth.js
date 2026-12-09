@@ -117,6 +117,76 @@ router.post('/login', async (req, res) => {
   }
 });
 
+router.post('/google', async (req, res) => {
+  try {
+    const { idToken } = req.body || {};
+    if (!idToken) {
+      return res.status(400).json({ success: false, message: 'Missing Google ID token.' });
+    }
+
+    const verifyRes = await fetch(`https://oauth2.googleapis.com/tokeninfo?id_token=${encodeURIComponent(String(idToken))}`);
+    if (!verifyRes.ok) {
+      return res.status(401).json({ success: false, message: 'Invalid or expired Google token.' });
+    }
+    const claims = await verifyRes.json();
+
+    const expectedClientId = (process.env.GOOGLE_CLIENT_ID || '').trim();
+    if (expectedClientId && claims.aud !== expectedClientId) {
+      return res.status(401).json({ success: false, message: 'Google token audience mismatch.' });
+    }
+    if (claims.email_verified !== 'true' && claims.email_verified !== true) {
+      return res.status(401).json({ success: false, message: 'Google email is not verified.' });
+    }
+
+    const email = String(claims.email || '').trim().toLowerCase();
+    const name = String(claims.name || email.split('@')[0] || 'Student').trim();
+    const picture = String(claims.picture || '').trim();
+    if (!email) {
+      return res.status(400).json({ success: false, message: 'Google account email missing.' });
+    }
+
+    const db = readDb();
+    let user = db.users.find((u) => u.email.toLowerCase() === email);
+    if (!user) {
+      const now = new Date().toISOString();
+      user = {
+        _id: randomUUID(),
+        name,
+        email,
+        passwordHash: '',
+        college: '',
+        usn: `GOOG${String(db.users.length + 1).padStart(6, '0')}`,
+        branch: 'CSE',
+        semester: 1,
+        graduationYear: new Date().getFullYear() + 1,
+        phone: '',
+        bio: '',
+        skills: [],
+        profilePhoto: picture,
+        role: 'student',
+        isEmailVerified: true,
+        theme: 'light',
+        createdAt: now,
+        updatedAt: now,
+      };
+      db.users.push(user);
+      writeDb(db);
+    } else if (!user.profilePhoto && picture) {
+      user.profilePhoto = picture;
+      user.updatedAt = new Date().toISOString();
+      writeDb(db);
+    }
+
+    const token = signToken(user._id);
+    return res.json({
+      success: true,
+      data: { token, user: sanitizeUser(user) },
+    });
+  } catch {
+    return res.status(500).json({ success: false, message: 'Google sign-in failed. Please try again.' });
+  }
+});
+
 router.get('/me', protect, (req, res) => {
   return res.json({ success: true, data: req.user });
 });
