@@ -150,7 +150,7 @@ router.post('/google', async (req, res) => {
     if (!user) {
       const now = new Date().toISOString();
       user = {
-        _id: randomUUID(),
+        _id: generateId(),
         name,
         email,
         passwordHash: '',
