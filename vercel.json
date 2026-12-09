@@ -8,6 +8,20 @@
   },
   "rewrites": [
     {
+      "source": "/login",
+      "destination": {
+        "service": "frontend",
+        "path": "/login.html"
+      }
+    },
+    {
+      "source": "/register",
+      "destination": {
+        "service": "frontend",
+        "path": "/register.html"
+      }
+    },
+    {
       "source": "/(.*)",
       "destination": {
         "service": "frontend",
