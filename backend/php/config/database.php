@@ -154,7 +154,15 @@ final class Database
         $stmt = $pdo->prepare('SELECT id FROM users WHERE email = :email LIMIT 1');
         $stmt->execute([':email' => 'admin@edupath.app']);
         if (!$stmt->fetch()) {
-            $adminHash = password_hash('Admin123', PASSWORD_BCRYPT, ['cost' => 10]);
+            $bootstrapPassword = env('ADMIN_BOOTSTRAP_PASSWORD');
+            if ($bootstrapPassword === '') {
+                if (env('APP_ENV', 'development') !== 'development') {
+                    return;
+                }
+                $bootstrapPassword = 'Admin123';
+            }
+
+            $adminHash = password_hash($bootstrapPassword, PASSWORD_BCRYPT, ['cost' => 10]);
             $pdo->prepare("INSERT INTO users (name, email, password_hash, role, email_verified_at) VALUES (?, ?, ?, 'ADMIN', CURRENT_TIMESTAMP)")
                 ->execute(['EduPath Admin', 'admin@edupath.app', $adminHash]);
             $adminId = (int)$pdo->lastInsertId();

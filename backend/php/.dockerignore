@@ -1,0 +1,6 @@
+.env
+.env.*
+database/*.sql
+database/*.sqlite
+database/backups/
+uploads/
