@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import { useAuth } from './AuthContext';
 import api from '../lib/api';
+import { supabase, isSupabaseConfigured } from '../lib/supabase';
 
 export interface SavedQuizAttempt {
   _id: string;
@@ -143,6 +144,23 @@ export function LearningProvider({ children }: { children: React.ReactNode }) {
       if (active) setProgress(localData);
 
       if (isAuthenticated && token && !token.startsWith('demo-local-token')) {
+        if (isSupabaseConfigured && supabase && user?._id) {
+          try {
+            const { data: sbRow } = await supabase
+              .from('student_progress')
+              .select('progress')
+              .eq('user_id', user._id)
+              .maybeSingle();
+            if (active && sbRow?.progress) {
+              const merged = { ...DEFAULT_PROGRESS, ...(sbRow.progress as Partial<LearningProgressState>) };
+              setProgress(merged);
+              localStorage.setItem(storageKey, JSON.stringify(merged));
+              return;
+            }
+          } catch {
+            // fallback to backend API
+          }
+        }
         try {
           const res = await api.get('/users/progress');
           if (active && res.data?.data) {
@@ -171,6 +189,19 @@ export function LearningProvider({ children }: { children: React.ReactNode }) {
           // ignore quota error
         }
         if (isAuthenticated && token && !token.startsWith('demo-local-token')) {
+          if (isSupabaseConfigured && supabase && user?._id) {
+            supabase
+              .from('student_progress')
+              .upsert(
+                {
+                  user_id: user._id,
+                  progress: next,
+                  updated_at: new Date().toISOString(),
+                },
+                { onConflict: 'user_id' }
+              )
+              .then(() => {}, () => {});
+          }
           api.put('/users/progress', next).catch(() => {
             // ignore offline sync errors
           });
@@ -271,6 +302,23 @@ export function LearningProvider({ children }: { children: React.ReactNode }) {
       }));
 
       if (isAuthenticated && token && !token.startsWith('demo-local-token')) {
+        if (isSupabaseConfigured && supabase && user?._id) {
+          try {
+            const { data: sbRow } = await supabase
+              .from('student_progress')
+              .select('progress')
+              .eq('user_id', user._id)
+              .maybeSingle();
+            if (active && sbRow?.progress) {
+              const merged = { ...DEFAULT_PROGRESS, ...(sbRow.progress as Partial<LearningProgressState>) };
+              setProgress(merged);
+              localStorage.setItem(storageKey, JSON.stringify(merged));
+              return;
+            }
+          } catch {
+            // fallback to backend API
+          }
+        }
         try {
           await api.post('/quizzes/attempts', attemptInput);
         } catch {
