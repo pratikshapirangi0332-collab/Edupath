@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+frontend/node_modules/
+backend/node_modules/
+
+# Build output
+dist/
+frontend/dist/
+backend/dist/
+
+# Environment & Secret Credentials (never commit)
+.env
+.env.*
+!.env.example
+backend/.env
+backend/php/.env
+frontend/.env
+*serviceAccount*.json
+*firebase-adminsdk*.json
+client_secret_*.json
+
+# Local SQLite databases & backups
+backend/php/database/*.sqlite
+backend/php/database/backups/*.sqlite
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db

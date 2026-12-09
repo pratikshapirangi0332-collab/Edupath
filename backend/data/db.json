@@ -1,0 +1,223 @@
+{
+  "users": [
+    {
+      "_id": "demo-student-1",
+      "name": "Aarav Sharma",
+      "email": "student@edupath.app",
+      "passwordHash": "$2b$10$5TLKF06Q2pe0oYNw7x3XI.YrQrx2G8/HAw5j5u8VDaybOtn5kvjiy",
+      "usn": "1EP23CS001",
+      "phone": "+91 9876543210",
+      "branch": "CSE",
+      "college": "Engineering Institute of Technology",
+      "semester": 5,
+      "graduationYear": 2027,
+      "profilePhoto": "",
+      "role": "student",
+      "skills": [
+        "Python",
+        "JavaScript",
+        "React",
+        "DSA",
+        "SQL"
+      ],
+      "learningStreak": 5,
+      "totalPoints": 420,
+      "bio": "Computer Science undergraduate building full-stack projects and practicing DSA.",
+      "preferences": {
+        "profilePublic": true,
+        "scoresPublic": true,
+        "leaderboard": true,
+        "emailNotifs": true
+      },
+      "createdAt": "2026-12-03T16:00:15.675Z",
+      "updatedAt": "2026-12-04T07:28:41.937Z"
+    },
+    {
+      "_id": "demo-admin-1",
+      "name": "EduPath Admin",
+      "email": "admin@edupath.app",
+      "passwordHash": "$2b$10$t5rLHolSWmbI4G7D2q6O1e4cC7ps9vP4O/acq05YeR60p0raqYNtu",
+      "usn": "ADMIN001",
+      "phone": "",
+      "branch": "CSE",
+      "college": "EduPath Platform",
+      "semester": 8,
+      "graduationYear": 2026,
+      "profilePhoto": "",
+      "role": "admin",
+      "skills": [
+        "Mentorship",
+        "Curriculum Design"
+      ],
+      "learningStreak": 12,
+      "totalPoints": 1200,
+      "bio": "Platform administrator and academic coordinator.",
+      "preferences": {
+        "profilePublic": true,
+        "scoresPublic": false,
+        "leaderboard": false,
+        "emailNotifs": true
+      },
+      "createdAt": "2026-12-03T16:00:15.675Z",
+      "updatedAt": "2026-12-03T16:00:15.675Z"
+    },
+    {
+      "_id": "user-24dc8f5e",
+      "name": "pratiksha Pirangi",
+      "email": "pratikshapirangi@gmail.com",
+      "passwordHash": "$2b$10$KQdxgB33oHu7TmuzrD0mP.QER1GL1hn6mATMxe0Yv5w3JueqLG5UG",
+      "usn": "2JH24CS138",
+      "phone": "8310430332",
+      "branch": "CSE",
+      "college": "jain college of engineering",
+      "semester": 5,
+      "graduationYear": 2026,
+      "profilePhoto": "",
+      "role": "student",
+      "skills": [],
+      "learningStreak": 1,
+      "totalPoints": 0,
+      "bio": "",
+      "preferences": {
+        "profilePublic": true,
+        "scoresPublic": true,
+        "leaderboard": true,
+        "emailNotifs": true
+      },
+      "createdAt": "2026-12-04T07:46:05.543Z",
+      "updatedAt": "2026-12-04T07:46:05.543Z"
+    }
+  ],
+  "userProgress": {
+    "demo-student-1": {
+      "enrolledCourses": [
+        "python-beginners",
+        "dsa-java"
+      ],
+      "completedLessons": {
+        "python-beginners": [
+          "py-l1",
+          "py-l2"
+        ],
+        "dsa-java": [
+          "dsa-l1"
+        ]
+      },
+      "quizAttempts": [],
+      "solvedProblems": [],
+      "codingSubmissions": [],
+      "savedOpportunities": [],
+      "savedCourses": [
+        "python-beginners"
+      ],
+      "savedNotes": [],
+      "timetable": [
+        {
+          "id": "tt-1",
+          "day": 1,
+          "subject": "Data Structures & Algorithms",
+          "startTime": "09:00",
+          "endTime": "10:00",
+          "location": "Room 301",
+          "type": "class"
+        },
+        {
+          "id": "tt-2",
+          "day": 2,
+          "subject": "Database Management Systems Lab",
+          "startTime": "14:00",
+          "endTime": "16:00",
+          "location": "CS Lab 2",
+          "type": "lab"
+        },
+        {
+          "id": "tt-3",
+          "day": 4,
+          "subject": "Coding Arena Practice",
+          "startTime": "19:00",
+          "endTime": "20:30",
+          "location": "Self Study",
+          "type": "study"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "task-2",
+          "title": "Solve 5 Array Problems in Coding Arena",
+          "dueDate": "2026-12-10",
+          "priority": "medium",
+          "type": "quiz",
+          "isCompleted": false
+        }
+      ],
+      "learningGoals": [
+        {
+          "id": "goal-1",
+          "title": "Finish DSA Arrays & Strings track",
+          "target": 10,
+          "current": 3,
+          "unit": "problems"
+        },
+        {
+          "id": "goal-2",
+          "title": "Complete 3 courses this semester",
+          "target": 3,
+          "current": 1,
+          "unit": "courses"
+        }
+      ]
+    },
+    "user-24dc8f5e": {
+      "enrolledCourses": [],
+      "completedLessons": {},
+      "quizAttempts": [],
+      "solvedProblems": [],
+      "codingSubmissions": [],
+      "savedOpportunities": [],
+      "savedCourses": [],
+      "savedNotes": [],
+      "timetable": [],
+      "tasks": [],
+      "learningGoals": []
+    }
+  },
+  "notes": [],
+  "vtuCalendar": [
+    {
+      "id": "vtu-cal-1",
+      "event": "CIE-1 (Internal Assessment) — Sample",
+      "date": "2026-10-28 to 2026-11-01",
+      "type": "exam",
+      "isSample": true
+    },
+    {
+      "id": "vtu-cal-2",
+      "event": "Mid-Semester Break — Sample",
+      "date": "2026-11-10 to 2026-11-12",
+      "type": "holiday",
+      "isSample": true
+    },
+    {
+      "id": "vtu-cal-3",
+      "event": "Project Progress Review — Sample",
+      "date": "2026-11-15",
+      "type": "review",
+      "isSample": true
+    },
+    {
+      "id": "vtu-cal-4",
+      "event": "CIE-2 (Internal Assessment) — Sample",
+      "date": "2026-12-08 to 2026-12-12",
+      "type": "exam",
+      "isSample": true
+    },
+    {
+      "id": "vtu-cal-5",
+      "event": "End-Semester Theory Exam (SEE) — Sample",
+      "date": "2027-01-15 onwards",
+      "type": "exam",
+      "isSample": true
+    }
+  ],
+  "contactMessages": []
+}
