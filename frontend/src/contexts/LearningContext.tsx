@@ -302,23 +302,6 @@ export function LearningProvider({ children }: { children: React.ReactNode }) {
       }));
 
       if (isAuthenticated && token && !token.startsWith('demo-local-token')) {
-        if (isSupabaseConfigured && supabase && user?._id) {
-          try {
-            const { data: sbRow } = await supabase
-              .from('student_progress')
-              .select('progress')
-              .eq('user_id', user._id)
-              .maybeSingle();
-            if (active && sbRow?.progress) {
-              const merged = { ...DEFAULT_PROGRESS, ...(sbRow.progress as Partial<LearningProgressState>) };
-              setProgress(merged);
-              localStorage.setItem(storageKey, JSON.stringify(merged));
-              return;
-            }
-          } catch {
-            // fallback to backend API
-          }
-        }
         try {
           await api.post('/quizzes/attempts', attemptInput);
         } catch {
