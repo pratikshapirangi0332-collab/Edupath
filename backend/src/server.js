@@ -15,6 +15,7 @@ const vtuRoutes = require('./routes/vtu');
 const codeRoutes = require('./routes/code');
 const quizRoutes = require('./routes/quizzes');
 const contactRoutes = require('./routes/contact');
+const adminRoutes = require('./routes/admin');
 
 ensureDirs();
 
@@ -64,6 +65,7 @@ app.use('/api/vtu', vtuRoutes);
 app.use('/api/code', codeRoutes);
 app.use('/api/quizzes', quizRoutes);
 app.use('/api/contact', contactRoutes);
+app.use('/api/admin', adminRoutes);
 
 app.use((err, _req, res, _next) => {
   console.error(err);
