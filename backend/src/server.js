@@ -17,6 +17,7 @@ const quizRoutes = require('./routes/quizzes');
 const contactRoutes = require('./routes/contact');
 const adminRoutes = require('./routes/admin');
 const certificatesRoutes = require('./routes/certificates');
+const internshipsRoutes = require('./routes/internships');
 
 ensureDirs();
 
@@ -68,6 +69,7 @@ app.use('/api/quizzes', quizRoutes);
 app.use('/api/contact', contactRoutes);
 app.use('/api/admin', adminRoutes);
 app.use('/api/certificates', certificatesRoutes);
+app.use('/api/internships', internshipsRoutes);
 
 app.use((err, _req, res, _next) => {
   console.error(err);

@@ -1,7 +1,7 @@
 const express = require('express');
 const jwt = require('jsonwebtoken');
 const config = require('../config/env');
-const { readDb, sanitizeUser } = require('../store/jsonStore');
+const { readDb, writeDb, sanitizeUser } = require('../store/jsonStore');
 
 const router = express.Router();
 
@@ -62,6 +62,29 @@ router.get('/overview', (req, res) => {
       auditLogs: [],
     },
   });
+});
+
+router.get('/internships', (req, res) => {
+  const db = readDb();
+  return res.json({ success: true, data: db.internshipRequests || [] });
+});
+
+router.post('/internships/:id/moderate', (req, res) => {
+  const { status, adminNote = '' } = req.body || {};
+  const nextStatus = String(status || '').toUpperCase();
+  if (!['APPROVED', 'REJECTED'].includes(nextStatus)) {
+    return res.status(400).json({ success: false, message: 'Invalid status.' });
+  }
+  const db = readDb();
+  if (!Array.isArray(db.internshipRequests)) db.internshipRequests = [];
+  const item = db.internshipRequests.find((r) => String(r.id) === String(req.params.id));
+  if (!item) {
+    return res.status(404).json({ success: false, message: 'Internship request not found.' });
+  }
+  item.status = nextStatus;
+  item.admin_note = adminNote || null;
+  writeDb(db);
+  return res.json({ success: true, data: { id: item.id, status: nextStatus } });
 });
 
 module.exports = router;
